@@ -1,0 +1,15 @@
+{
+  "name": "offrir-en-code",
+  "version": "0.1.0",
+  "description": "Des cadeaux animés, entièrement écrits en code.",
+  "author": "sidymohamed12 (https://github.com/sidymohamed12)",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "voir": "node outils/servir.mjs",
+    "rendre": "node outils/rendre.mjs",
+    "police": "node outils/generer-police.mjs",
+    "test": "node --test"
+  }
+}
