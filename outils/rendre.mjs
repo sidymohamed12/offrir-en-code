@@ -1,0 +1,41 @@
+// Fabrique une vidéo ou une image, sans navigateur.
+//   node outils/rendre.mjs tulipes                    → apercus/tulipes.mp4
+//   node outils/rendre.mjs tulipes --image 6          → apercus/tulipes.png (à 6 s)
+//   node outils/rendre.mjs tulipes --titre "pour Awa" --sortie awa.mp4
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { once } from 'node:events';
+import { parseArgs } from 'node:util';
+import { Scene } from '../moteur/scene.js';
+import { Composition, LARGEUR, HAUTEUR } from '../moteur/composition.js';
+
+const { values: v, positionals: [nom] } = parseArgs({
+  allowPositionals: true,
+  options: { image: { type: 'string' }, titre: { type: 'string' }, sortie: { type: 'string' }, ips: { type: 'string', default: '30' } },
+});
+const chemin = new URL(`../oeuvres/${nom}/oeuvre.js`, import.meta.url);
+if (!/^[a-z0-9-]+$/.test(nom ?? '') || !existsSync(chemin)) {
+  console.error('Œuvre inconnue. Exemple : npm run rendre -- tulipes');
+  process.exit(1);
+}
+const { default: oeuvre } = await import(chemin);
+const scene = new Scene();
+const page = new Composition({ code: await readFile(chemin, 'utf8'), titre: v.titre ?? oeuvre.signature, debut: oeuvre.debutCode });
+const ips = Number(v.ips), fixe = v.image !== undefined;
+const sortie = v.sortie ?? `apercus/${nom}.${fixe ? 'png' : 'mp4'}`;
+const total = fixe ? 1 : Math.round(oeuvre.duree * ips);
+const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-blocksize', String(LARGEUR * HAUTEUR * 4), '-pix_fmt', 'rgba', '-s', `${LARGEUR}x${HAUTEUR}`, '-r', String(ips), '-i', '-',
+  ...(fixe ? ['-frames:v', '1'] : ['-c:v', 'libx264', '-crf', '20', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart']), sortie],
+{ stdio: ['pipe', 'inherit', 'inherit'] });
+ff.on('error', () => { console.error('ffmpeg est introuvable : installez-le pour exporter.'); process.exit(1); });
+const fini = once(ff, 'close');
+for (let i = 0; i < total; i++) {
+  const t = fixe ? Number(v.image) : i / ips;
+  oeuvre.dessiner(scene, t);
+  if (!ff.stdin.write(Buffer.from(page.composer(scene, t * oeuvre.frappe)))) await once(ff.stdin, 'drain');
+}
+ff.stdin.end();
+const [codeRetour] = await fini;
+if (codeRetour) process.exit(codeRetour);
+console.log(sortie);
