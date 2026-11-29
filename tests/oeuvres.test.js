@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { OEUVRES } from '../oeuvres/catalogue.js';
+import { Scene } from '../moteur/scene.js';
+import { Composition } from '../moteur/composition.js';
+
+for (const { nom } of OEUVRES) {
+  test(nom, { concurrency: true }, async () => {
+    const chemin = new URL(`../oeuvres/${nom}/oeuvre.js`, import.meta.url);
+    const { default: o } = await import(chemin);
+    const scene = new Scene();
+    const rendre = (t) => { o.dessiner(scene, t); return scene.couleur.slice(); };
+
+    // Aucune valeur invalide, du début à la fin.
+    for (let t = 0; t <= o.duree; t += 0.5) assert.ok(rendre(t).every(Number.isFinite), `valeur invalide à ${t} s`);
+
+    // Même instant, même image : l'ordre de lecture ne change rien.
+    const a = rendre(6);
+    rendre(1);
+    assert.deepEqual(rendre(6), a);
+
+    // Le bouquet est bien là, et le programme s'affiche.
+    assert.ok(scene.profondeur.filter((d) => d < 1e8).length > 4000, 'scène presque vide');
+    const page = new Composition({ code: await readFile(chemin, 'utf8'), titre: 'Pour Zoé', debut: o.debutCode });
+    const image = page.composer(scene, 300);
+    let encre = 0;
+    for (let i = 1176 * 1080 * 4; i < image.length; i += 4) if (image[i] > 120) encre++;
+    assert.ok(encre > 5000, 'panneau de code vide');
+  });
+}

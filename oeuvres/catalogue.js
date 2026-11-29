@@ -2,4 +2,5 @@
 export const OEUVRES = [
   { nom: 'tulipes', titre: 'Bouquet de tulipes' },
   { nom: 'lys-lumineux', titre: 'Lys lumineux' },
+  { nom: 'bouquet-lys', titre: 'Bouquet au papillon' },
 ];

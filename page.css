@@ -1,0 +1,26 @@
+@font-face { font-family: "JetBrains Mono"; src: url("polices/JetBrainsMono-Regular.ttf"); font-display: swap; }
+:root {
+  --fond: #fff; --texte: #1d1719; --discret: #6a5c61; --trait: #ded6d9; --action: #b01f49; --action-fonce: #8d1539;
+  accent-color: var(--action);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 1rem/1.6 system-ui, sans-serif; }
+main { max-width: 68rem; margin: auto; padding: 1.5rem; display: grid; gap: 2rem; }
+canvas { width: 100%; max-width: 26rem; justify-self: center; aspect-ratio: 9 / 16; background: #050405; border-radius: 8px; }
+h1 { font: 400 clamp(1.8rem, 5vw, 2.8rem)/1.15 "JetBrains Mono", monospace; letter-spacing: -.03em; margin: 0 0 1rem; text-wrap: balance; }
+p { max-width: 32rem; margin: 0 0 1.5rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; }
+legend, label[for] { font-weight: 600; padding: 0; margin-bottom: .35rem; display: block; }
+fieldset label { display: flex; align-items: center; gap: .75rem; min-height: 44px; border-bottom: 1px solid var(--trait); cursor: pointer; }
+input[type=radio] { width: 1.1rem; height: 1.1rem; margin: 0; }
+#dedicace { width: 100%; max-width: 32rem; min-height: 44px; padding: .5rem .75rem; font: inherit; border: 1px solid #8f8287; border-radius: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 1rem; }
+button { min-height: 44px; padding: .5rem 1.1rem; font: inherit; font-weight: 600; border-radius: 6px; border: 1px solid var(--action); background: var(--action); color: #fff; cursor: pointer; }
+button:hover { background: var(--action-fonce); }
+button.discret { background: #fff; color: var(--texte); border-color: #8f8287; }
+button.discret:hover { background: #f6f3f4; }
+button:disabled { opacity: .6; cursor: progress; }
+:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+#etat { color: var(--discret); min-height: 1.6em; }
+@media (min-width: 52rem) { main { grid-template-columns: auto 1fr; gap: 4rem; align-items: center; min-height: 100vh; }
+  canvas { height: min(calc(100vh - 3rem), 56rem); width: auto; max-width: none; } }
