@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le catalogue : Offrir en code</title>
+<meta name="description" content="Toutes les œuvres animées à offrir, écrites en code : choisissez une occasion, un cœur ou des fleurs, puis ajoutez un prénom.">
+<meta name="author" content="sidymohamed12">
+<meta name="theme-color" content="#ffc2d3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d3002f' d='M16 29C5 20 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-3 10-14 19z'/%3E%3C/svg%3E">
+<link rel="preload" href="polices/Gloock-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="page.css">
+<script type="module" src="page-catalogue.js"></script>
+</head>
+<body class="page-catalogue">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="tete">
+  <a class="marque" href="./">Offrir en code</a>
+  <nav aria-label="Navigation principale">
+    <a href="./">Accueil</a>
+    <a href="catalogue.html" aria-current="page">Catalogue</a>
+    <a href="./#recuperer">Le code</a>
+  </nav>
+</header>
+
+<main class="catalogue" id="contenu">
+  <h1>Le catalogue</h1>
+  <form class="recherche" id="recherche">
+    <p>Je cherche
+      <select id="famille" aria-label="Type d’œuvre"><option value="">une surprise</option></select>
+      pour
+      <select id="occasion" aria-label="Occasion"><option value="">toute occasion</option></select>
+    </p>
+    <p id="compte" role="status"></p>
+  </form>
+  <ul id="rayon"></ul>
+  <div class="vide" hidden>
+    <p>Pas encore d’œuvre pour cette recherche.</p>
+    <button type="button" class="bouton" id="tout">Revoir tout le catalogue</button>
+  </div>
+</main>
+
+<footer>
+  <p class="signature">Fait avec amour, et beaucoup de cosinus.</p>
+  <p>Créé par <a href="https://github.com/sidymohamed12">sidymohamed12</a>. Code sous <a href="https://github.com/sidymohamed12/offrir-en-code/blob/main/LICENSE">licence MIT</a>.</p>
+</footer>
+
+<button type="button" id="pause" aria-label="Mettre les animations en pause"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path class="barres" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="fleche" d="M7 4v16l13-8z"/></svg></button>
+
+<dialog id="lecture" aria-labelledby="lecture-titre">
+  <header>
+    <h2 id="lecture-titre"></h2>
+    <div class="actions">
+      <button type="button" class="bouton" id="copier">Copier le code</button>
+      <a class="lien" id="source">Voir sur GitHub</a>
+      <form method="dialog"><button class="lien">Fermer</button></form>
+    </div>
+  </header>
+  <pre tabindex="0"><code></code></pre>
+</dialog>
+
+<noscript><p class="panne">Les bouquets sont dessinés par un programme : activez JavaScript pour les voir fleurir.</p></noscript>
+</body>
+</html>

@@ -40,7 +40,8 @@ a { color: inherit; text-underline-offset: .2em; }
 /* Tête */
 .tete { position: absolute; color: var(--encre-studio); transition: color .4s; inset: 0 0 auto; z-index: 20; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; padding: 1rem var(--marge); }
 .tete a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 700; }
-.tete a:hover { text-decoration: underline; }
+.tete a:is(:hover, [aria-current]) { text-decoration: underline; }
+.tete [aria-current] { text-decoration-thickness: 2px; }
 .tete .marque { font: 400 1.5rem/1 var(--titre); }
 .tete nav { display: flex; gap: 1.5rem; }
 
@@ -129,7 +130,7 @@ dialog h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
 .collection { --fond: var(--blanc); --encre: var(--grenat); padding: clamp(6rem, 11vw, 9rem) var(--marge); display: grid; gap: 1.25rem; }
 .collection h2, .questions h2 { color: var(--cerise); }
 .collection > p { font-size: 1.1875rem; max-width: 30rem; }
-#timbres { list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 42vw), 1fr)); gap: 4rem clamp(1rem, 2.5vw, 2.5rem); }
+:is(#timbres, #rayon) { list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 42vw), 1fr)); gap: 4rem clamp(1rem, 2.5vw, 2.5rem); }
 .timbre { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; perspective: 900px; rotate: var(--pose); transition: rotate .5s var(--sortie); }
 .timbre:hover, .timbre:focus-visible { rotate: 0deg; }
 .timbre .objet { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s var(--sortie); filter: drop-shadow(0 8px 14px rgb(74 0 22 / .22)); }
@@ -137,10 +138,36 @@ dialog h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
   -webkit-mask: radial-gradient(circle 5.5px, transparent 96%, #000) -10px -10px / 20px 20px round, linear-gradient(#000 0 0) center / calc(100% - 18px) calc(100% - 18px) no-repeat;
   mask: radial-gradient(circle 5.5px, transparent 96%, #000) -10px -10px / 20px 20px round, linear-gradient(#000 0 0) center / calc(100% - 18px) calc(100% - 18px) no-repeat; }
 .timbre .couleur { display: block; height: 100%; background: var(--fond); }
-.timbre img { position: absolute; left: 50%; top: -7%; width: 94%; height: auto; translate: -50% 0; transition: scale .5s var(--sortie); }
-.timbre:hover img { scale: 1.07; }
+.timbre :is(img, canvas) { position: absolute; left: 50%; top: -7%; width: 94%; height: auto; translate: -50% 0; transition: scale .5s var(--sortie); }
+.timbre:hover :is(img, canvas) { scale: 1.07; }
 .timbre .titre { position: absolute; left: 34px; right: 30px; bottom: 30px; font: 400 clamp(1.35rem, 2.1vw, 2rem)/1 var(--titre); color: var(--encre-timbre); text-wrap: balance; }
+.vivant img { visibility: hidden; }
 #timbres .lien { margin-top: .75rem; }
+
+.collection > .bouton { justify-self: start; margin-top: 2.5rem; }
+
+/* Le catalogue */
+.page-catalogue { --encre-studio: var(--encre-page, var(--grenat)); background: var(--fond-page, var(--dragee)); color: var(--encre-page, var(--grenat)); transition: background-color .7s, color .4s; }
+.catalogue { padding: 8.5rem var(--marge) clamp(7rem, 12vw, 11rem); }
+.catalogue h1 { font-size: clamp(3.4rem, 13vw, 13rem); line-height: .86; letter-spacing: -.035em; }
+.recherche { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.recherche p:first-child { font: 400 clamp(1.75rem, 3.6vw, 3.25rem)/1.35 var(--titre); letter-spacing: -.01em; }
+.recherche select { appearance: none; field-sizing: content; max-width: 100%; min-height: 48px; margin: 0; padding: 0 1.15em 0 .1em; border: 0; border-bottom: 3px solid currentColor; border-radius: 0; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - .42em) 55% / .28em .28em no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) calc(100% - .14em) 55% / .28em .28em no-repeat; }
+.recherche option { font: 1rem var(--texte); color: var(--grenat); background: var(--blanc); }
+.recherche select:hover { border-bottom-width: 5px; }
+#compte { font-weight: 700; }
+#rayon { grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 4.5rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(4.5rem, 8vw, 6.5rem); }
+#rayon .timbre, .invitation a { aspect-ratio: 4 / 5; }
+#rayon .timbre :is(img, canvas) { width: 100%; top: -9%; }
+#rayon .timbre .titre { font-size: clamp(1.85rem, 2.5vw, 2.6rem); right: 5rem; }
+#rayon li > p { margin: 1.75rem 0 .5rem; max-width: 24rem; }
+.invitation a { display: grid; align-content: end; gap: .75rem; padding: 30px; border: 3px dashed currentColor; border-radius: 6px; text-decoration: none; transition: scale .4s var(--sortie); }
+.invitation a:hover { scale: 1.02; }
+.invitation .titre { font: 400 clamp(1.85rem, 2.5vw, 2.6rem)/1 var(--titre); text-wrap: balance; }
+.invitation .titre + span { font-weight: 700; text-decoration: underline; }
+.vide { margin-top: 5rem; display: grid; justify-items: start; gap: 1.5rem; }
+.vide p { font: 400 clamp(1.5rem, 3vw, 2.25rem)/1.2 var(--titre); }
 
 /* L'enveloppe */
 .lettre { --fond: var(--rose); --encre: var(--grenat); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(3rem, 7vw, 7rem); padding: clamp(6rem, 11vw, 10rem) var(--marge); }
@@ -243,7 +270,7 @@ dialog .envol { z-index: 6; }
   :root { --dent: 40px; }
   .tete { flex-wrap: nowrap; gap: 1rem; white-space: nowrap; }
   .tete .marque { font-size: clamp(1.2rem, 6vw, 1.5rem); }
-  .tete nav a:not(:first-child) { display: none; }
+  .tete nav a:is([aria-current], :last-child) { display: none; }
   .accroche { top: 4.25rem; right: var(--marge); max-width: none; gap: .4rem; }
   .accroche h1 { margin-right: 4rem; }
   .accroche p { max-width: 21rem; font-size: clamp(.9375rem, 4.2vw, 1.0625rem); line-height: 1.4; }
@@ -260,7 +287,7 @@ dialog .envol { z-index: 6; }
   #choix label { width: 54px; height: 54px; }
   #prenom { width: 100%; height: 54px; }
   .reglages .bouton { min-height: 54px; padding-inline: 1.5rem; }
-  .timbre img { width: 84%; }
+  .timbre :is(img, canvas) { width: 84%; }
   .timbre .titre { left: 26px; right: 22px; bottom: 26px; }
   .lettre, .recuperer, .questions { grid-template-columns: minmax(0, 1fr); }
   .recuperer .actions .bouton { width: 100%; }
