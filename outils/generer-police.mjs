@@ -26,7 +26,7 @@ function planche(taille, largeur, hauteur, haut) {
 }
 
 writeFileSync('moteur/police.js', `// Fichier généré par outils/generer-police.mjs : ne pas modifier à la main.
-// JetBrains Mono, licence SIL OFL 1.1 (polices/OFL.txt).
+// JetBrains Mono, licence SIL OFL 1.1 (polices/JetBrainsMono-OFL.txt).
 export const SIGNES = ${JSON.stringify(signes)};
 export const PETITE = ${JSON.stringify(planche(10, 6, 8, -2))};
 export const GRANDE = ${JSON.stringify(planche(20, 12, 28, 1))};

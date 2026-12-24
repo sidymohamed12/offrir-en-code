@@ -31,7 +31,7 @@ export async function encoder({ toile, duree, peindre, progres }) {
     codeur.configure(config);
     const total = Math.round(duree * IPS);
     for (let i = 0; i < total && !erreur; i++) {
-      peindre(i / IPS);
+      await peindre(i / IPS);
       const image = new VideoFrame(toile, { timestamp: Math.round((i * 1e6) / IPS), duration: Math.round(1e6 / IPS) });
       codeur.encode(image, { keyFrame: i % (IPS * 2) === 0 });
       image.close();

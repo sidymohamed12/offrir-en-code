@@ -169,7 +169,7 @@ export default {
   debutCode: 44,
 
   dessiner(scene, t) {
-    const zoom = adoucir(6.2, 8.4, t) * adoucir(12.4, 10.3, t);
+    const zoom = scene.vitrine ? 0 : adoucir(6.2, 8.4, t) * adoucir(12.4, 10.3, t);
     const tour = -0.75 * (1 - sortie(t / 5)) + 0.5 * Math.sin((t - 4.5) * 0.42) * (1 - 0.7 * zoom);
     scene.camera({ tour, plongee: 0.24 + 0.12 * zoom, distance: 8.5, zoom: 1.04 + 0.95 * zoom,
       cible: [0, melanger(-0.06, 0.85, zoom), melanger(0, 0.5, zoom)] });

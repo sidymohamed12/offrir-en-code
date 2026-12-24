@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { OEUVRES } from '../oeuvres/catalogue.js';
 import { Scene } from '../moteur/scene.js';
-import { Composition } from '../moteur/composition.js';
+import { Composition, Detourage } from '../moteur/composition.js';
 
 for (const { nom } of OEUVRES) {
   test(nom, { concurrency: true }, async () => {
@@ -27,5 +27,12 @@ for (const { nom } of OEUVRES) {
     let encre = 0;
     for (let i = 1176 * 1080 * 4; i < image.length; i += 4) if (image[i] > 120) encre++;
     assert.ok(encre > 5000, 'panneau de code vide');
+
+    // Détourée, l'œuvre est opaque et le coin du cadre reste transparent.
+    scene.vitrine = true;
+    rendre(6);
+    const decoupe = new Detourage('const a = 1;').composer(scene, new Uint8ClampedArray(1080 * 1176 * 4), false);
+    assert.equal(decoupe[3], 0, 'fond opaque');
+    assert.ok(decoupe.filter((x, i) => i % 4 === 3 && x === 255).length > 150000, 'œuvre absente du détourage');
   });
 }
