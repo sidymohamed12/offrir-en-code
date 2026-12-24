@@ -1,9 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { OEUVRES } from '../oeuvres/catalogue.js';
 import { Scene } from '../moteur/scene.js';
 import { Composition, Detourage } from '../moteur/composition.js';
+
+test('catalogue', async () => {
+  assert.equal(new Set(OEUVRES.map((o) => o.nom)).size, OEUVRES.length, 'deux œuvres portent le même nom');
+  for (const o of OEUVRES) {
+    for (const champ of ['titre', 'phrase', 'famille']) assert.ok(o[champ], `${o.nom} : « ${champ} » manque`);
+    for (const champ of ['fond', 'encre', 'geant']) assert.match(o[champ], /^#[0-9a-f]{6}$/, `${o.nom} : couleur « ${champ} »`);
+    assert.ok(o.occasions.length, `${o.nom} : aucune occasion`);
+    await access(new URL(`../apercus/${o.nom}.webp`, import.meta.url));
+  }
+});
 
 for (const { nom } of OEUVRES) {
   test(nom, { concurrency: true }, async () => {

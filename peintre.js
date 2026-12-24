@@ -37,6 +37,7 @@ const commandes = {
     scene.vitrine = false;
     scene.regard = { tour: 0, plongee: 0 };
     page.titre = titre || oeuvre.signature;
+    page.enGrand = Boolean(titre);
     oeuvre.dessiner(scene, t);
     const image = page.composer(scene, t * oeuvre.frappe).slice();
     return [{ tampon: image.buffer, duree: oeuvre.duree }, [image.buffer]];

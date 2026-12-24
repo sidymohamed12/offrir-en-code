@@ -22,6 +22,7 @@ export class Composition {
   constructor({ code, titre, debut = 0 }) {
     this.image = new Uint8ClampedArray(LARGEUR * HAUTEUR * 4);
     this.titre = titre;
+    this.enGrand = false; // une dédicace s'écrit deux fois plus grand que la signature
     this.lignes = mettreEnPage(code);
     this.depart = Math.max(8, this.lignes.findIndex((l) => l.numero >= debut));
     this.motifs = choisirMotifs(code);
@@ -55,7 +56,8 @@ export class Composition {
     for (let o = BAS * LARGEUR * 4; o < image.length; o += 4) {
       image[o] = FOND[0]; image[o + 1] = FOND[1]; image[o + 2] = FOND[2]; image[o + 3] = 255;
     }
-    this.#ecrire(this.titre, 56, 1196, [236, 232, 228], 1);
+    const double = this.enGrand && this.titre.length <= 40;
+    this.#ecrire(this.titre, 56, double ? 1190 : 1196, double ? [255, 194, 211] : [236, 232, 228], 1, double ? 2 : 1);
     let ligne = depart, reste = Math.floor(frappe);
     while (reste > lignes[ligne % lignes.length].texte.length) reste -= lignes[ligne++ % lignes.length].texte.length + 1;
     for (let k = 0; k < VISIBLES; k++) {
@@ -78,17 +80,17 @@ export class Composition {
     }
   }
 
-  #ecrire(texte, x, y, encre, clarte) {
+  #ecrire(texte, x, y, encre, clarte, k = 1) {
     const { image } = this, { gris, rang, largeur, hauteur } = grande;
     for (const s of texte) {
       const g = (index.get(s) ?? 0) * largeur;
-      if (g) for (let j = 0; j < hauteur; j++) for (let i = 0; i < largeur; i++) {
-        const a = (gris[j * rang + g + i] / 255) * clarte;
+      if (g) for (let j = 0; j < hauteur * k; j++) for (let i = 0; i < largeur * k; i++) {
+        const a = (gris[Math.floor(j / k) * rang + g + Math.floor(i / k)] / 255) * clarte;
         if (a === 0 || x + i >= LARGEUR) continue;
         const o = ((y + j) * LARGEUR + x + i) * 4;
         for (let c = 0; c < 3; c++) image[o + c] += (encre[c] - image[o + c]) * a;
       }
-      x += largeur;
+      x += largeur * k;
     }
   }
 }
