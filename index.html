@@ -3,28 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Offrir en code</title>
-<meta name="description" content="Des bouquets animés écrits en code, à personnaliser et à télécharger.">
+<title>Offrir en code : des fleurs et des cœurs écrits en code</title>
+<meta name="description" content="Un cœur et trois bouquets animés, dessinés caractère par caractère par un programme. Ajoutez un prénom, téléchargez la vidéo, envoyez-la.">
 <meta name="author" content="sidymohamed12">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#ffc2d3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d3002f' d='M16 29C5 20 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-3 10-14 19z'/%3E%3C/svg%3E">
+<link rel="preload" href="polices/Gloock-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="page.css">
+<script type="module" src="page.js"></script>
 </head>
 <body>
-<main>
-  <canvas id="toile" width="1080" height="1920" role="img" aria-label="Animation de l’œuvre choisie"></canvas>
-  <section>
-    <h1>Offrir en code</h1>
-    <p>Chaque bouquet est dessiné par un programme, avec les caractères de ce programme. Choisissez-en un, signez-le, téléchargez la vidéo.</p>
-    <fieldset id="choix"><legend>Œuvre</legend></fieldset>
-    <label for="dedicace">Dédicace</label>
-    <input id="dedicace" maxlength="60" placeholder="Pour Awa, avec tout mon amour" autocomplete="off">
-    <div class="actions">
-      <button id="telecharger" type="button">Télécharger la vidéo</button>
-      <button id="pause" type="button" class="discret">Mettre en pause</button>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="tete">
+  <a class="marque" href="#coeur">Offrir en code</a>
+  <nav aria-label="Navigation principale">
+    <a href="#tulipes">Les bouquets</a>
+    <a href="#procede">Le procédé</a>
+    <a href="#recuperer">Le code</a>
+  </nav>
+</header>
+
+<main id="contenu">
+  <section class="ouverture" id="coeur" data-oeuvre="coeur">
+    <h1><span class="ligne"><span>Dites</span></span> <span class="ligne"><span>je t’aime</span></span> <span class="ligne"><span>en code</span></span></h1>
+    <div class="suite">
+      <p>Un cœur et trois bouquets animés, dessinés caractère par caractère par un programme. Ajoutez un prénom, téléchargez la vidéo, envoyez-la.</p>
+      <div class="actions">
+        <button type="button" class="bouton" data-offrir="coeur">Offrir ce cœur</button>
+        <a class="lien" href="#tulipes">Voir les bouquets</a>
+      </div>
     </div>
-    <p id="etat" role="status"></p>
+    <canvas width="1080" height="1176" role="img" aria-label="Un grand cœur rouge en relief qui bat, entouré de petits cœurs"></canvas>
+  </section>
+
+  <div id="chapitres"></div>
+
+  <section class="procede" id="procede">
+    <div class="ecran">
+      <canvas id="loupe" role="img" aria-label="Zoom progressif dans le cœur, jusqu’à lire les caractères du programme qui le dessine"></canvas>
+      <div class="etapes">
+        <h2>Regardez de plus près</h2>
+        <p data-etape>De loin, c’est un cœur.</p>
+        <p data-etape>Plus près, ce sont 26 460 cases de couleur.</p>
+        <p data-etape>Encore plus près, chaque case est un caractère du programme qui dessine le cœur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="recuperer" id="recuperer">
+    <div>
+      <h2>Le code est à vous</h2>
+      <p>Pas de photo, pas de modèle 3D : seulement des formules. Prenez le projet, changez une couleur, ajoutez une fleur, et faites votre propre cadeau.</p>
+      <div class="actions">
+        <a class="bouton" href="https://github.com/sidymohamed12/offrir-en-code/archive/refs/heads/main.zip">Télécharger le projet</a>
+        <a class="lien" href="https://github.com/sidymohamed12/offrir-en-code">Voir sur GitHub</a>
+      </div>
+    </div>
+    <ol>
+      <li><h3>Ouvrez le projet</h3><p>Décompressez le dossier. Il faut Node.js 20 ou plus, et rien d’autre.</p></li>
+      <li><h3>Lancez la page</h3><pre><code>npm run voir</code></pre></li>
+      <li><h3>Changez une couleur</h3><p>Chaque œuvre tient dans un fichier, et ses couleurs sont au début.</p><pre><code>oeuvres/tulipes/oeuvre.js</code></pre></li>
+    </ol>
   </section>
 </main>
-<script type="module" src="page.js"></script>
+
+<footer>
+  <p class="signature">Fait avec amour, et beaucoup de cosinus.</p>
+  <p>Créé par <a href="https://github.com/sidymohamed12">sidymohamed12</a>. Code sous <a href="https://github.com/sidymohamed12/offrir-en-code/blob/main/LICENSE">licence MIT</a>.</p>
+</footer>
+
+<button type="button" id="pause" aria-label="Mettre les animations en pause"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path class="barres" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="fleche" d="M7 4v16l13-8z"/></svg></button>
+
+<dialog id="atelier" aria-labelledby="atelier-titre">
+  <canvas width="1080" height="1920" role="img" aria-label="Aperçu de la vidéo avec votre dédicace"></canvas>
+  <form method="dialog">
+    <h2 id="atelier-titre"></h2>
+    <label for="dedicace">Votre dédicace</label>
+    <input id="dedicace" maxlength="60" placeholder="Pour Awa, avec tout mon amour" autocomplete="off">
+    <p class="aide">Elle s’écrit sous l’image, dans la vidéo. Rien n’est envoyé : tout se passe sur votre appareil.</p>
+    <button type="button" class="bouton" id="telecharger">Télécharger la vidéo</button>
+    <progress max="1" value="0" hidden aria-label="Création de la vidéo"></progress>
+    <p id="etat" role="status"></p>
+    <button class="lien" value="fermer">Fermer</button>
+  </form>
+</dialog>
+
+<dialog id="lecture" aria-labelledby="lecture-titre">
+  <header>
+    <h2 id="lecture-titre"></h2>
+    <div class="actions">
+      <button type="button" class="bouton" id="copier">Copier le code</button>
+      <a class="lien" id="source">Voir sur GitHub</a>
+      <form method="dialog"><button class="lien">Fermer</button></form>
+    </div>
+  </header>
+  <pre tabindex="0"><code></code></pre>
+</dialog>
+
+<noscript><p class="panne">Les bouquets sont dessinés par un programme : activez JavaScript pour les voir fleurir.</p></noscript>
 </body>
 </html>

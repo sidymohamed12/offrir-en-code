@@ -9,10 +9,17 @@ export class Scene {
     this.halo = new Float32Array(TOTAL * 3);
     this.tampon = new Float32Array(TOTAL * 3);
     this.profondeur = new Float32Array(TOTAL);
+    // Réglages de la page : un léger changement d'angle, et le mode vitrine (sans gros plan).
+    this.regard = { tour: 0, plongee: 0 };
+    this.vitrine = false;
     this.camera({});
   }
 
   camera({ tour = 0, plongee = 0, distance = 9, zoom = 1, cible = [0, 0, 0], centre = [540, 588] }) {
+    tour += this.regard.tour;
+    plongee += this.regard.plongee;
+    // Sur la page, on recule un peu : rien ne doit toucher le bord du cadre.
+    if (this.vitrine) zoom *= 0.92;
     const c = Math.cos(tour), s = Math.sin(tour), C = Math.cos(plongee), S = Math.sin(plongee);
     // Lignes : droite, haut, vers l'œil.
     this.vue = [c, 0, -s, -s * S, C, -c * S, s * C, S, c * C];

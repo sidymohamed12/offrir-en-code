@@ -3,8 +3,8 @@
 import { SIGNES, PETITE, GRANDE } from './police.js';
 import { COLONNES, LIGNES, CASE_L, CASE_H } from './scene.js';
 
-export const LARGEUR = 1080, HAUTEUR = 1920;
-const BAS = LIGNES * CASE_H, MARGE = 132, HAUT_CODE = 1262, INTERLIGNE = 29, VISIBLES = 20, SIGNES_LIGNE = 75;
+export const LARGEUR = 1080, HAUTEUR = 1920, HAUTEUR_SCENE = LIGNES * CASE_H;
+const BAS = HAUTEUR_SCENE, MARGE = 132, HAUT_CODE = 1262, INTERLIGNE = 29, VISIBLES = 20, SIGNES_LIGNE = 75;
 const FOND = [5, 4, 5];
 const ENCRES = { texte: [222, 218, 214], mot: [236, 112, 128], nombre: [226, 180, 122], note: [112, 104, 108], numero: [74, 68, 72] };
 const MOTS = /^(const|let|for|of|in|if|else|return|import|from|export|function|new|while|class|true|false|null)$/;
@@ -24,10 +24,7 @@ export class Composition {
     this.titre = titre;
     this.lignes = mettreEnPage(code);
     this.depart = Math.max(8, this.lignes.findIndex((l) => l.numero >= debut));
-    const suite = code.replace(/\s+/g, '');
-    // Le motif de chaque case, choisi une fois pour toutes.
-    this.motifs = new Uint16Array(COLONNES * LIGNES);
-    for (let k = 0; k < this.motifs.length; k++) this.motifs[k] = index.get(suite[k % suite.length]) ?? 3;
+    this.motifs = choisirMotifs(code);
   }
 
   composer(scene, frappe) {
@@ -96,6 +93,47 @@ export class Composition {
   }
 }
 
+/**
+ * La scène seule, détourée : les cases vides deviennent transparentes.
+ * `lueur` garde la lumière du fond (fumée, étincelles) en semi-transparence.
+ */
+export class Detourage {
+  constructor(code) {
+    this.motifs = choisirMotifs(code);
+  }
+
+  composer(scene, image, lueur) {
+    const { motifs } = this, { gris, rang } = petite, C = scene.couleur, P = scene.profondeur;
+    for (let j = 0; j < LIGNES; j++) for (let i = 0; i < COLONNES; i++) {
+      const q = j * COLONNES + i, g = motifs[q] * CASE_L;
+      let r = C[q * 3], v = C[q * 3 + 1], b = C[q * 3 + 2], a = 1;
+      if (P[q] > 1e8) {
+        a = lueur ? Math.min(1, Math.max(0, Math.max(r, v, b) - 0.035) * 1.3) : 0;
+        if (a > 0) { const m = Math.max(r, v, b); r /= m; v /= m; b /= m; }
+      } else {
+        // Sur un fond clair, l'œuvre a besoin de plus de lumière que sur du noir.
+        r = r ** 0.78 * 1.06; v = v ** 0.78 * 1.06; b = b ** 0.78 * 1.06;
+      }
+      for (let y = 0; y < CASE_H; y++) {
+        let o = ((j * CASE_H + y) * LARGEUR + i * CASE_L) * 4;
+        const base = y === CASE_H - 1 ? 0.6 : 0.84;
+        for (let x = 0; x < CASE_L; x++, o += 4) {
+          const k = (base + (gris[y * rang + g + x] / 255) * 0.5 - (x === CASE_L - 1 ? 0.12 : 0)) * 255;
+          image[o] = r * k; image[o + 1] = v * k; image[o + 2] = b * k; image[o + 3] = a * 255;
+        }
+      }
+    }
+    return image;
+  }
+}
+
+/** Attribue à chaque case un caractère du programme, une fois pour toutes. */
+export function choisirMotifs(code) {
+  const suite = code.replace(/\s+/g, ''), motifs = new Uint16Array(COLONNES * LIGNES);
+  for (let k = 0; k < motifs.length; k++) motifs[k] = index.get(suite[k % suite.length]) ?? 3;
+  return motifs;
+}
+
 /** Coupe les lignes trop longues et repère mots-clés, nombres et commentaires. */
 function mettreEnPage(code) {
   const sortie = [];
@@ -115,7 +153,7 @@ function mettreEnPage(code) {
   return sortie;
 }
 
-function colorer(texte, numero) {
+export function colorer(texte, numero) {
   const morceaux = [];
   for (const m of texte.matchAll(/\/\/.*|[A-Za-zÀ-ÿ_$][\wÀ-ÿ$]*|\d[\d.]*|\s+|[^\s\w]/g)) {
     const s = m[0];

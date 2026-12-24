@@ -2,9 +2,9 @@
 
 Des cadeaux animés, entièrement écrits en code. Pas de photo, pas de modèle 3D, pas de vidéo source : chaque bouquet est calculé par un programme, puis dessiné avec les caractères de ce même programme.
 
-| Bouquet de tulipes | Lys lumineux | Bouquet au papillon |
-|---|---|---|
-| ![Tulipes](apercus/tulipes.jpg) | ![Lys lumineux](apercus/lys-lumineux.jpg) | ![Bouquet au papillon](apercus/bouquet-lys.jpg) |
+| Cœur battant | Bouquet de tulipes | Lys lumineux | Bouquet au papillon |
+|---|---|---|---|
+| ![Cœur battant](apercus/coeur.jpg) | ![Tulipes](apercus/tulipes.jpg) | ![Lys lumineux](apercus/lys-lumineux.jpg) | ![Bouquet au papillon](apercus/bouquet-lys.jpg) |
 
 ## Voir et personnaliser
 
@@ -14,7 +14,7 @@ Il faut [Node.js](https://nodejs.org) 20 ou plus. Rien d'autre à installer.
 npm run voir
 ```
 
-Ouvrez ensuite http://localhost:4173, choisissez une œuvre, écrivez une dédicace et téléchargez la vidéo. La dédicace reste sur votre appareil.
+Ouvrez ensuite http://localhost:4173, choisissez une œuvre, cliquez sur « Offrir », écrivez une dédicace et téléchargez la vidéo. « Lire le code » montre le programme de chaque bouquet. La dédicace reste sur votre appareil.
 
 ## Fabriquer un MP4 en ligne de commande
 
@@ -37,12 +37,14 @@ npm run rendre -- tulipes --image 6
 3. `moteur/scene.js` projette les points sur une grille de 180 × 147 cases, puis ajoute ombres et lueur.
 4. `moteur/composition.js` remplit chaque case avec un caractère du programme, et affiche ce programme en train de s'écrire.
 
+5. `peintre.js` calcule les images de la page en arrière-plan ; `page.js` et `page.css` font le reste.
+
 Le même instant donne toujours la même image, dans le navigateur comme en ligne de commande.
 
 ## Ajouter une œuvre
 
 1. Créez `oeuvres/mon-oeuvre/oeuvre.js`. Il exporte par défaut `titre`, `signature`, `duree` (secondes), `frappe` (caractères par seconde), `debutCode` (première ligne affichée) et `dessiner(scene, t)`.
-2. Ajoutez une ligne dans `oeuvres/catalogue.js`.
+2. Ajoutez une entrée dans `oeuvres/catalogue.js`, avec sa phrase et ses couleurs : son chapitre apparaît sur la page.
 3. Lancez `npm test`.
 
 `dessiner` ne doit dépendre que de `t`. Pour le hasard, utilisez `hasard(graine)` et jamais `Math.random()`.
@@ -53,4 +55,4 @@ Créé par [sidymohamed12](https://github.com/sidymohamed12).
 
 ## Licence
 
-Code sous licence [MIT](LICENSE). Police JetBrains Mono sous licence [SIL OFL 1.1](polices/OFL.txt).
+Code sous licence [MIT](LICENSE). Polices sous licence SIL OFL 1.1 : [Gloock](polices/Gloock-OFL.txt), [Instrument Sans](polices/InstrumentSans-OFL.txt) et [JetBrains Mono](polices/JetBrainsMono-OFL.txt).
